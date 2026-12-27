@@ -8,6 +8,7 @@ Learn how a search system finds evidence for a language model, starting with a f
 2. [Naive RAG — build the Spain travel assistant](src/02-naive-rag/README.md)
 3. [Document ingestion](src/03-ingestion/README.md)
 4. [Chunking](src/04-chunking/README.md)
+5. [Indexing](src/05-indexing/README.md)
 
 ## Run the examples
 

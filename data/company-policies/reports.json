@@ -1,0 +1,23 @@
+[
+    {
+        "id": "F26",
+        "name": "Fieldnote",
+        "year": 2026,
+        "summary": "Fieldnote earnings 2026",
+        "text": "Revenue increased by 25%."
+    },
+    {
+        "id": "N26",
+        "name": "Northwind",
+        "year": 2026,
+        "summary": "Northwind earnings 2026",
+        "text": "Revenue increased by 25%."
+    },
+    {
+        "id": "F25",
+        "name": "Fieldnote",
+        "year": 2025,
+        "summary": "Fieldnote earnings 2025",
+        "text": "Revenue increased by 10%."
+    }
+]
