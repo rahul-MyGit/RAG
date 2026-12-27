@@ -7,6 +7,7 @@ Learn how a search system finds evidence for a language model, starting with a f
 1. [Foundations — from keyword search to semantic search](src/01-foundation/README.md)
 2. [Naive RAG — build the Spain travel assistant](src/02-naive-rag/README.md)
 3. [Document ingestion](src/03-ingestion/README.md)
+4. [Chunking](src/04-chunking/README.md)
 
 ## Run the examples
 

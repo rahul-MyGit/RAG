@@ -41,3 +41,4 @@ Four copies of the same policy could occupy four search slots. Group duplicates 
 
 **Try it** — Which record could support a page-number citation? Only the PDF example carries that location. Next, what if a rule and its exception fall on opposite sides of a split?
 
+[Next phase — Chunking](../04-chunking/README.md)
