@@ -2,6 +2,10 @@
 
 Learn how a search system finds evidence for a language model, starting with a folder of travel receipts.
 
+![RAG architecture showing how query translation, routing, indexing and retrieval connect a question to a generated answer](diagrams/rag-overview.png)
+
+[Diagram source · Master-RAG, Introduction to RAG](https://github.com/Vasanthengineer4949/Master-RAG/blob/f7d5e09d54ac3eae2d1606b20daee026958e0a51/01_Introduction_To_RAG.ipynb)
+
 ## Course
 
 1. [Foundations — from keyword search to semantic search](src/01-foundation/README.md)
