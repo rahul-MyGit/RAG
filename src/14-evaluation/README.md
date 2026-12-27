@@ -45,3 +45,5 @@ On this dataset, literal search missed all three questions. Dense search found a
 The examples assume unique IDs and at least one relevant source per retrieval case. Test unanswerable cases separately. The comparison reports mean query time after document preparation, including query embedding for dense search. Characters measure retrieved text volume, not billed tokens. No Claude calls are made. For live runs, record actual input and output token usage and apply your model’s prices.
 
 **Try it** — Raise the limit and evaluation cutoff together to 3. Does recall improve? How much more text would you send? Three questions are useful for debugging, far too few to select a production model.
+
+[Next phase — Production RAG](../15-production-rag/README.md)
