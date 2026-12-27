@@ -1,0 +1,7 @@
+[
+    "PostgreSQL ECONNREFUSED: verify the server is listening on port 5432.",
+    "Database connections: check hostname and port settings.",
+    "A blocked Node.js event loop delays requests.",
+    "Slow database queries can delay API responses.",
+    "High memory pressure causes garbage collection pauses."
+]
