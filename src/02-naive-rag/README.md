@@ -87,3 +87,5 @@ The hotel invoice ranked third, so it disappears. The remaining text explicitly 
 Restore k to 3. Try asking “Which airline did I fly to Spain?” The search still returns passages, but none names an airline. This is a useful test of whether the assistant admits when evidence is missing.
 
 So far, we could read every file as plain text. What if the hotel invoice is a PDF and the relevant amount is on page three? The next step is document ingestion.
+
+[Next phase — Document ingestion](../03-ingestion/README.md)
