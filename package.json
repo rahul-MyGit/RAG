@@ -6,6 +6,7 @@
         "keywords": "bun run src/01-foundation/01-keyword-search/index.ts",
         "embeddings": "bun run src/01-foundation/02-embeddings/index.ts",
         "metrics": "bun run src/01-foundation/03-similarity-metrics/index.ts",
+        "semantic": "bun run src/01-foundation/04-semantic-search/index.ts",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": { "@huggingface/transformers": "4.3.2" },

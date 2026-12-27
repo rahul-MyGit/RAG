@@ -44,7 +44,7 @@ Run the commands from the [repository root](../../README.md) after installing de
 
 The program checks whether the query occurs inside the title. The hotel invoice never says “accommodation”. How could we find it anyway?
 
-### 2. Search by meaning
+### 2. Turn text into vectors
 
 A **vector** is an ordered list of numbers. An **embedding** is a vector that represents an item so we can compare it with others. Imagine that four short documents and a query each had just two coordinates.
 
@@ -54,20 +54,11 @@ In this illustration, lion sits at [3, 3]. Cat at [2, 2] and dog at [4, 2] are b
 
 In the real example, [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) generates 384 coordinates for each title and for the question. We use the same model so the coordinates are comparable.
 
-[Open the embedding search](02-embeddings/index.ts) · Run `bun run embeddings`
+[Open the embedding example](02-embeddings/index.ts) · Run `bun run embeddings`
 
-Here’s what the model returned for **accommodation** in a local run.
+Look at the first four coordinates for each input. A single word and a whole title both produce 384 numbers. The coordinates differ. How can we compare the two lists without reading every number?
 
-| Title | Cosine similarity |
-| --- | ---: |
-| Hotel invoice for Barcelona | 0.360 |
-| Other travel expenses in Madrid | 0.234 |
-| Spain trip budget | 0.203 |
-| Train tickets for Tokyo | 0.095 |
-
-The hotel invoice now comes first. A similarity of 0.360 is a ranking signal, not a 36% probability. The last result also gets a score even though it tells us nothing about accommodation.
-
-## How do we compare 384 numbers?
+### 3. How do we compare 384 numbers?
 
 Start with two. The question is Q = [3, 4]. Three documents are A = [6, 8], B = [3, 3] and C = [0, 15]. Which is the best match?
 
@@ -101,11 +92,28 @@ Multiply matching coordinates and add. Q · C = 3 × 0 + 4 × 15 = **60**. Q · 
 Divide the dot product by both vector lengths. Q has length √(3² + 4²) = 5. A has length 10. Their cosine is 50 ÷ (5 × 10) = **1**. They point in exactly the same direction.
 </details>
 
-### What does normalization do?
+#### What does normalization do?
 
 ![Dividing both coordinates of the vector 3,4 by 5 gives a unit vector 0.6,0.8.](../../diagrams/01-foundation/unit-vector.png)
 
 Slide the tip of an arrow along its line until its length is 1. For Q, divide each coordinate by 5. The new coordinates are [0.6, 0.8]. Check the length with √(0.36 + 0.64) = 1. An embedding with 384 coordinates still has 384 coordinates after normalization.
+
+### 4. Search by meaning
+
+[Open the semantic search](04-semantic-search/index.ts) · Run `bun run semantic`
+
+Return to the four titles from the keyword search. The program embeds each title once, then embeds your question. It scores each title with cosine similarity and sorts the scores from highest to lowest. Predict which title will come first for “accommodation”.
+
+Here’s what the model returned for **accommodation** in a local run.
+
+| Title | Cosine similarity |
+| --- | ---: |
+| Hotel invoice for Barcelona | 0.360 |
+| Other travel expenses in Madrid | 0.234 |
+| Spain trip budget | 0.203 |
+| Train tickets for Tokyo | 0.095 |
+
+The hotel invoice now comes first. A similarity of 0.360 is a ranking signal, not a 36% probability. The last result also gets a score even though it tells us nothing about accommodation.
 
 ## Where do the vectors live?
 
@@ -129,7 +137,7 @@ The three selected records support a subtotal of ₹2,20,000. Including the tick
 Increasing k to 4 fixes this example. For an exact total across an unknown number of purchases, select all transactions for the trip, check for duplicates and sum the amounts in code or SQL. Semantic search is useful for finding a passage like “What did I think of the hotel?”
 </details>
 
-**Try one change.** In the embedding example, replace “accommodation” with “rail travel”. Predict the first title and run it again. Read the title before deciding whether the result answers your question.
+**Try one change.** In the semantic search example, replace “accommodation” with “rail travel”. Predict the first title and run it again. Read the title before deciding whether the result answers your question.
 
 Next we’ll store the travel records, inspect the exact evidence sent to Claude and generate an answer with sources.
 

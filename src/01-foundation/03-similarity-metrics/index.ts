@@ -1,23 +1,39 @@
-export function compare(query: number[], document: number[]) {
-    if (query.length !== document.length) throw new Error("Dimensions must match");
-    const lengths = Math.hypot(...query) * Math.hypot(...document);
-    if (!lengths) throw new Error("Cosine needs two nonzero vectors");
+export function euclideanDistance(a: number[], b: number[]) {
+    if (a.length !== b.length) throw new Error("Dimensions must match");
 
-    let dot = 0;
     let squaredDistance = 0;
-    for (let i = 0; i < query.length; i++) {
-        dot += query[i] * document[i];
-        squaredDistance += (query[i] - document[i]) ** 2;
+    for (let i = 0; i < a.length; i++) {
+        squaredDistance += (a[i] - b[i]) ** 2;
     }
+    return Math.sqrt(squaredDistance);
+}
 
-    return { euclidean: Math.sqrt(squaredDistance), dot, cosine: dot / lengths };
+export function dotProduct(a: number[], b: number[]) {
+    if (a.length !== b.length) throw new Error("Dimensions must match");
+
+    let sum = 0;
+    for (let i = 0; i < a.length; i++) {
+        sum += a[i] * b[i];
+    }
+    return sum;
+}
+
+export function cosineSimilarity(a: number[], b: number[]) {
+    const dot = dotProduct(a, b);
+    const lengthA = Math.hypot(...a);
+    const lengthB = Math.hypot(...b);
+    if (!lengthA || !lengthB) throw new Error("Cosine needs two nonzero vectors");
+
+    return dot / (lengthA * lengthB);
 }
 
 if (import.meta.main) {
     const query = [3, 4];
     const documents = { A: [6, 8], B: [3, 3], C: [0, 15] };
-    console.table(Object.entries(documents).map(([name, vector]) => {
-        const { euclidean, dot, cosine } = compare(query, vector);
-        return { name, euclidean: euclidean.toFixed(2), dot, cosine: cosine.toFixed(2) };
-    }));
+    console.table(Object.entries(documents).map(([name, vector]) => ({
+        name,
+        euclidean: euclideanDistance(query, vector).toFixed(2),
+        dot: dotProduct(query, vector),
+        cosine: cosineSimilarity(query, vector).toFixed(2)
+    })));
 }
