@@ -30,3 +30,5 @@ A cross-encoder can batch independent pairs. A listwise prompt allows direct com
 **Try it** — Remove the error reference from the cross-encoder candidates. Can it still return the exact troubleshooting instruction? No. Reranking can reorder only what retrieval found. Check shortlist coverage first, then measure the rank of the supporting passage.
 
 In the Spain example, reranking could bring a train receipt from fourth to third. It still cannot guarantee a complete expense total.
+
+[Next phase — Context optimization](../11-context-optimization/README.md)
