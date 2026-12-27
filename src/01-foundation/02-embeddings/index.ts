@@ -1,32 +1,20 @@
 import { env, pipeline } from "@huggingface/transformers";
-import { records } from "../01-keyword-search";
-import { compare } from "../03-similarity-metrics";
 
 env.cacheDir = "./.cache";
+const model = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
+    dtype: "q8"
+});
 
-export async function rank(query: string) {
-    const model = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
-        dtype: "q8"
-    });
-
-    async function embed(text: string) {
-        const output = await model(text, { pooling: "mean", normalize: true });
-        return Array.from(output.data as Float32Array);
-    }
-
-    const question = await embed(query);
-    const matches = [];
-    for (const title of records) {
-        const vector = await embed(title);
-        matches.push({ title, score: compare(question, vector).cosine });
-    }
-
-    return { question, matches: matches.sort((a, b) => b.score - a.score) };
+export async function embed(text: string) {
+    const output = await model(text, { pooling: "mean", normalize: true });
+    return Array.from(output.data as Float32Array);
 }
 
 if (import.meta.main) {
-    const query = "accommodation";
-    const { question, matches } = await rank(query);
-    console.log(query, question.length, "dimensions", question.slice(0, 4));
-    console.table(matches.map(({ title, score }) => ({ title, cosine: score.toFixed(3) })));
+    for (const text of ["accommodation", "Hotel invoice for Barcelona"]) {
+        const vector = await embed(text);
+        console.log(text);
+        console.log("Dimensions:", vector.length);
+        console.log("First four coordinates:", vector.slice(0, 4));
+    }
 }
