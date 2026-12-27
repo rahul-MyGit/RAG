@@ -1,0 +1,11 @@
+*.[mM][dD]
+!README.md
+/LOCAL-PLAN.md
+
+.env
+.env.*
+!.env.example
+node_modules/
+.cache/
+.rag-db/
+.DS_Store
