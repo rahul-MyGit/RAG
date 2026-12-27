@@ -42,3 +42,5 @@ Imagine that the allowance is known but the approval clause is missing, or that 
 Use plain language for a reader. Use validated fields when a UI must render a number or status. In either case, return the evidence and leave unsupported claims out.
 
 **Check** — If P2 disappears, which part can you still answer? The allowance remains INR 8,000. Approval is unknown. Could a second search recover that missing rule?
+
+[Next phase — Advanced RAG](../13-advanced-rag/README.md)
