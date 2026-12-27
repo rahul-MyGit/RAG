@@ -13,6 +13,7 @@ Learn how a search system finds evidence for a language model, starting with a f
 7. [Query routing](src/07-routing/README.md)
 8. [Query construction](src/08-query-construction/README.md)
 9. [Retrieval](src/09-retrieval/README.md)
+10. [Reranking](src/10-reranking/README.md)
 
 ## Run the examples
 
@@ -32,3 +33,11 @@ The first embedding run downloads MiniLM into `.cache/`. Run it once before goin
 Run `bun run typecheck` and `bun test` to verify the examples. The tests also use MiniLM.
 
 Phase 2 previews the prompt locally. Follow the [Claude setup](src/02-naive-rag/README.md#3-give-claude-the-evidence) to enable paid live calls explicitly.
+
+## Prepare for offline practice
+
+Each phase links directly to standalone scripts. Run them from the repository root. For example, `bun run src/04-chunking/05-semantic/index.ts` compares neighbouring sentences.
+
+Run `bun test` once while connected to download the embedding and reranking models. Keep the .cache folder. The tests run locally and never request paid Claude responses. To check your setup, disconnect and repeat the command.
+
+The query translation, logical routing, query construction and Claude reranking examples include clearly labelled offline examples of model output. Their local processing still runs. Append `--live` only to scripts that support it to send the sample inputs to Claude using your own key.
