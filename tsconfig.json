@@ -1,1 +1,18 @@
-{"compilerOptions":{"target":"ESNext","module":"ESNext","moduleResolution":"Bundler","strict":true,"noEmit":true,"skipLibCheck":true,"types":["bun"]},"include":["src","tests"]}
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "strict": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "types": [
+            "bun"
+        ],
+        "moduleDetection": "force"
+    },
+    "include": [
+        "src",
+        "tests"
+    ]
+}
