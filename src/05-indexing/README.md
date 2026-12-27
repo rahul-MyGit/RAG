@@ -47,3 +47,5 @@ These demos scan three records in memory to isolate representation choices. A da
 **ColBERT** keeps many token vectors per passage and compares query tokens at search time. **RAPTOR** recursively clusters and summarizes passages so broad questions can match higher-level summaries. Both require more preparation than one embedding per chunk.
 
 **Try it** — Remove the company from the query. Can you justify preferring one report? Sometimes it is the question that needs more context.
+
+[Next phase — Query translation](../06-query-translation/README.md)
