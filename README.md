@@ -18,6 +18,7 @@ Learn how a search system finds evidence for a language model, starting with a f
 10. [Reranking](src/10-reranking/README.md)
 11. [Context optimization](src/11-context-optimization/README.md)
 12. [Generation](src/12-generation/README.md)
+13. [Advanced RAG](src/13-advanced-rag/README.md)
 
 ## Run the examples
 
