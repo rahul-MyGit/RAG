@@ -59,3 +59,5 @@ Keep a parent ID on every sentence. A headphone match brings back the complete E
 **Late chunking** changes the order. A compatible model first produces contextual token representations for a longer passage. Pool those tokens within each chunk boundary afterwards. This lets a sentence inherit surrounding context, within the model’s input limit.
 
 **Check** — Which strategy returned the exception even when the query matched only the allowance? Parent expansion. Next we’ll decide which representation to store for search.
+
+[Next phase — Indexing](../05-indexing/README.md)
