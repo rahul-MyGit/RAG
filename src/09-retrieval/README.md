@@ -66,3 +66,5 @@ Top-k returns the best available passages. A threshold can remove weak hits, inc
 | Irrelevant hits for every question | Evaluate a threshold |
 
 **Check** — Does a larger candidate pool mean you should send every passage to Claude? Keep enough candidates for recall. Next, score a smaller shortlist more carefully.
+
+[Next phase — Reranking](../10-reranking/README.md)
