@@ -52,3 +52,5 @@ Unlike alternate phrasings, both subquestions need evidence. Keep the results at
 If a specific error needs background, search a broader question alongside it. Pair “Why does port 5432 refuse connections?” with “How does a client establish a database connection?” Keep the specific query for evidence about this port.
 
 **Check** — Would you use multi-query or decomposition for “Compare Spain and Japan spending”? Decomposition protects both halves. The next decision is whether to search documents or query transactions.
+
+[Next phase — Query routing](../07-routing/README.md)
