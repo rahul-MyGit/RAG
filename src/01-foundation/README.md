@@ -142,3 +142,5 @@ Increasing k to 4 fixes this example. For an exact total across an unknown numbe
 Next we’ll store the travel records, inspect the exact evidence sent to Claude and generate an answer with sources.
 
 Further reading · [The original RAG paper](https://arxiv.org/abs/2005.11401) · [Transformers.js feature extraction](https://huggingface.co/docs/transformers.js/en/api/pipelines)
+
+[Next phase — Build a Naive RAG assistant](../02-naive-rag/README.md)
