@@ -10,6 +10,7 @@ Learn how a search system finds evidence for a language model, starting with a f
 4. [Chunking](src/04-chunking/README.md)
 5. [Indexing](src/05-indexing/README.md)
 6. [Query translation](src/06-query-translation/README.md)
+7. [Query routing](src/07-routing/README.md)
 
 ## Run the examples
 
