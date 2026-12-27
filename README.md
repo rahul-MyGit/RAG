@@ -18,6 +18,7 @@ Learn how a search system finds evidence for a language model, starting with a f
 8. [Query construction](src/08-query-construction/README.md)
 9. [Retrieval](src/09-retrieval/README.md)
 10. [Reranking](src/10-reranking/README.md)
+11. [Context optimization](src/11-context-optimization/README.md)
 
 ## Run the examples
 
