@@ -20,6 +20,7 @@ Learn how a search system finds evidence for a language model, starting with a f
 12. [Generation](src/12-generation/README.md)
 13. [Advanced RAG](src/13-advanced-rag/README.md)
 14. [Evaluation](src/14-evaluation/README.md)
+15. [Production RAG](src/15-production-rag/README.md)
 
 ## Run the examples
 
