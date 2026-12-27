@@ -32,3 +32,5 @@ Try an unknown department, an extra field or a year written as text. Strict vali
 The first two commands use fixed example JSON offline. With a key, append `--live` for Claude extraction. Invalid JSON or unsupported fields stop the request. A valid department is still subject to the caller’s permissions. In a real application, enforce those independently of model output.
 
 **Check** — If your search returns a 2024 policy, inspect the year filter before changing embeddings. When several eligible documents remain, how should we rank them?
+
+[Next phase — Retrieval](../09-retrieval/README.md)
