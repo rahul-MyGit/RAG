@@ -22,7 +22,9 @@ The first vector search finds a price. The grader checks for both “contractors
 
 ## 2. Choose a tool after each observation
 
-The Spain question needs an exact sum from a small Spain-only SQLite ledger and a budget from LanceDB. After each result, the next decision sees what is already known. The app allows two distinct tool calls. A repeat or stop ends the loop. Missing evidence prevents generation.\n\nOffline mode scripts the decisions and final wording. Both database queries execute locally. Append `--live` with a key to let Claude choose and summarize using up to three requests. The tools are deliberately scoped to this Spain example.
+The Spain question needs an exact sum from a small Spain-only SQLite ledger and a budget from LanceDB. After each result, the next decision sees what is already known. The app allows two distinct tool calls. A repeat or stop ends the loop. Missing evidence prevents generation.
+
+Offline mode scripts the decisions and final wording. Both database queries execute locally. Append `--live` with a key to let Claude choose and summarize using up to three requests. The tools are deliberately scoped to this Spain example.
 
 [Open the example](02-agentic-rag/index.ts) · `bun run src/13-advanced-rag/02-agentic-rag/index.ts`
 
@@ -49,3 +51,5 @@ flowchart LR
 An extra call adds latency and can repeat the same mistake. Cap steps and inspect the trace. **Try it** — Reduce the tool limit to one. Which piece of evidence is missing? Would an extra call improve the answer enough to justify its cost?
 
 Further reading · [Corrective RAG](https://arxiv.org/abs/2401.15884) · [Self-RAG](https://arxiv.org/abs/2310.11511) · [Adaptive RAG](https://arxiv.org/abs/2403.14403)
+
+[Next phase — Evaluation](../14-evaluation/README.md)

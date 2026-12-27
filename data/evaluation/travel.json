@@ -1,0 +1,22 @@
+[
+    {
+        "q": "How much did I spend on accommodation in Barcelona?",
+        "ids": [
+            "spain-hotel"
+        ]
+    },
+    {
+        "q": "What was the Spain budget versus actual spending?",
+        "ids": [
+            "spain-budget",
+            "spain-expenses",
+            "spain-hotel"
+        ]
+    },
+    {
+        "q": "Japan rail fare",
+        "ids": [
+            "japan-trip"
+        ]
+    }
+]
