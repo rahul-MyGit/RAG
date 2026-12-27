@@ -29,3 +29,5 @@ Embed the question and two example requests. Choose the closer route unless the 
 For a fixed “Show total” button, route directly to SQL. For varied wording, a classifier handles more requests at the cost of an extra call. Semantic routing can run locally but sensitive thresholds can misroute short questions.
 
 **Try it** — “How expensive did the hotel feel?” contains a price cue but asks for an opinion. Send it to travel notes. A router selects a destination. It still needs a precise query for that destination.
+
+[Next phase — Query construction](../08-query-construction/README.md)

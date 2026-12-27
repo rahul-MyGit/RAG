@@ -1,0 +1,22 @@
+[
+    {
+        "department": "engineering",
+        "year": 2024,
+        "text": "Remote work allowed twice a week."
+    },
+    {
+        "department": "engineering",
+        "year": 2026,
+        "text": "Remote work allowed three days a week."
+    },
+    {
+        "department": "sales",
+        "year": 2026,
+        "text": "Remote work requires manager approval."
+    },
+    {
+        "department": "engineering",
+        "year": 2026,
+        "text": "Submit expenses in December."
+    }
+]
