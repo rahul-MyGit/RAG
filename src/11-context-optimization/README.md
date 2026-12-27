@@ -34,3 +34,5 @@ Imagine 48 tokens remain for evidence after reserving instructions, question and
 [Lost in the Middle](https://arxiv.org/abs/2307.03172) found that some models use evidence less reliably when it sits in the middle of a long prompt. Compare descending relevance with placing strong evidence at both ends. Keep the rule and its exception together. Test the change on the same questions before adopting it.
 
 **Try it** — Remove “contractors” from the compression condition. Is the remaining text enough to answer the question? It gives the amount but omits the approval requirement. Next we’ll teach the assistant to flag that gap.
+
+[Next phase — Generation](../12-generation/README.md)
