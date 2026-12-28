@@ -2,6 +2,9 @@
 
 Learn how a search system finds evidence for a language model, starting with a folder of travel receipts.
 
+There are 5 chapters: https://brindle-goal-102.notion.site/RAG-Chapter-01-44446b36b2e9804b9eb8d8e33d625a91
+Read above notion docs as there respective code is present in this repo
+
 ![RAG architecture showing how query translation, routing, indexing and retrieval connect a question to a generated answer](diagrams/rag-overview.png)
 
 ## Course
