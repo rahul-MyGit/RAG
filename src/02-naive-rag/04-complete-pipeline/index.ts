@@ -64,6 +64,15 @@ export async function generate(prompt: string, client: Anthropic) {
         messages: [{ role: "user", content: prompt }]
     });
 
+    // A partial answer can end halfway through the expense calculation.
+    if (response.stop_reason === "max_tokens") {
+        throw new Error("Claude reached max_tokens before finishing. Increase the output limit or request a shorter answer.");
+    }
+
+    if (response.stop_reason !== "end_turn") {
+        throw new Error(`Claude stopped with ${response.stop_reason}. No final answer was returned.`);
+    }
+
     return response.content.map(block => block.type === "text" ? block.text : "").join("");
 }
 

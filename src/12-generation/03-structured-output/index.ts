@@ -1,5 +1,6 @@
 import { z } from "zod";
 import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 
 async function respond(instruction: string, input: string, example: string) {
     if (!Bun.argv.includes("--live")) {
@@ -11,15 +12,23 @@ async function respond(instruction: string, input: string, example: string) {
     const client = new Anthropic({ timeout: 20000, maxRetries: 1 });
     const result = await client.messages.create({
         model: process.env.CLAUDE_MODEL || "claude-haiku-5-5",
-        max_tokens: 350,
+        max_tokens: 2048,
         system: instruction,
+        output_config: { format: zodOutputFormat(schema) },
         messages: [{ role: "user", content: input }],
     });
 
-    return result.content
+    if (result.stop_reason !== "end_turn") {
+        throw new Error("Claude stopped before completing the response (" + result.stop_reason + ").");
+    }
+
+    const text = result.content
         .map((block) => (block.type === "text" ? block.text : ""))
         .join("")
         .trim();
+
+    if (!text) throw new Error("Claude returned no text.");
+    return text;
 }
 
 const question = "Can a contractor claim INR 8,000 for headphones without approval?";

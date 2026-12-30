@@ -1,5 +1,6 @@
 import { z } from "zod";
 import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import * as lancedb from "@lancedb/lancedb";
 import { env, pipeline } from "@huggingface/transformers";
 
@@ -7,6 +8,8 @@ const filters = z.strictObject({
     department: z.enum(["engineering", "sales"]),
     after: z.number().int().min(2000).max(2100),
 });
+
+const schema = z.strictObject({ text: z.string().min(1), filters });
 
 async function respond(instruction: string, input: string, example: string) {
     if (!Bun.argv.includes("--live")) {
@@ -18,15 +21,23 @@ async function respond(instruction: string, input: string, example: string) {
     const client = new Anthropic();
     const result = await client.messages.create({
         model: process.env.CLAUDE_MODEL || "claude-haiku-5-5",
-        max_tokens: 400,
+        max_tokens: 2048,
         system: instruction,
+        output_config: { format: zodOutputFormat(schema) },
         messages: [{ role: "user", content: input }],
     });
 
-    return result.content
+    if (result.stop_reason !== "end_turn") {
+        throw new Error("Claude stopped before completing the response (" + result.stop_reason + ").");
+    }
+
+    const text = result.content
         .map((b) => (b.type === "text" ? b.text : ""))
         .join("")
         .trim();
+
+    if (!text) throw new Error("Claude returned no text.");
+    return text;
 }
 
 env.cacheDir = "./.cache";
@@ -63,7 +74,7 @@ const output = await respond(
 );
 
 // Validate the search text and filters before querying LanceDB.
-const plan = z.strictObject({ text: z.string().min(1), filters }).parse(JSON.parse(output));
+const plan = schema.parse(JSON.parse(output));
 const { department, after } = plan.filters;
 
 // Restrict eligible rows before selecting the nearest match.
