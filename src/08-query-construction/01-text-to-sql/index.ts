@@ -1,6 +1,12 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { Database } from "bun:sqlite";
 import { z } from "zod";
+
+const schema = z.strictObject({
+    operation: z.enum(["sum", "count"]),
+    country: z.enum(["Spain", "Japan"]),
+});
 
 async function respond(instruction: string, input: string, example: string) {
     if (!Bun.argv.includes("--live")) {
@@ -12,15 +18,23 @@ async function respond(instruction: string, input: string, example: string) {
     const client = new Anthropic();
     const result = await client.messages.create({
         model: process.env.CLAUDE_MODEL || "claude-haiku-5-5",
-        max_tokens: 400,
+        max_tokens: 2048,
         system: instruction,
+        output_config: { format: zodOutputFormat(schema) },
         messages: [{ role: "user", content: input }],
     });
 
-    return result.content
+    if (result.stop_reason !== "end_turn") {
+        throw new Error("Claude stopped before completing the response (" + result.stop_reason + ").");
+    }
+
+    const text = result.content
         .map((b) => (b.type === "text" ? b.text : ""))
         .join("")
         .trim();
+
+    if (!text) throw new Error("Claude returned no text.");
+    return text;
 }
 
 const answer = await respond(
@@ -30,9 +44,7 @@ const answer = await respond(
 );
 
 // Validate the model output before choosing a database operation.
-const request = z
-    .strictObject({ operation: z.enum(["sum", "count"]), country: z.enum(["Spain", "Japan"]) })
-    .parse(JSON.parse(answer));
+const request = schema.parse(JSON.parse(answer));
 
 const db = new Database(":memory:");
 db.exec(

@@ -20,15 +20,22 @@ async function respond(instruction: string, input: string, example: string) {
     const client = new Anthropic({ timeout: 20000, maxRetries: 1 });
     const result = await client.messages.create({
         model: process.env.CLAUDE_MODEL || "claude-haiku-5-5",
-        max_tokens: 350,
+        max_tokens: 2048,
         system: instruction,
         messages: [{ role: "user", content: input }],
     });
 
-    return result.content
+    if (result.stop_reason !== "end_turn") {
+        throw new Error("Claude stopped before completing the response (" + result.stop_reason + ").");
+    }
+
+    const text = result.content
         .map((block) => (block.type === "text" ? block.text : ""))
         .join("")
         .trim();
+
+    if (!text) throw new Error("Claude returned no text.");
+    return text;
 }
 
 const db = await lancedb.connect("memory://");
